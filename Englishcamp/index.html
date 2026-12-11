@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Camp 2026 | Portfolio</title>
+
+<style>
+:root {
+    --dark: #172b3a;
+    --accent: #d69b55;
+    --light: #f7f5f0;
+    --white: #ffffff;
+    --muted: #687783;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 19px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 22px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 520px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.4)),
+      url("images/group-photo.jpg") center/cover;
+}
+
+.hero .tag {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    color: #e1e5e8;
+    font-size: 16px;
+}
+
+.hero .date {
+    margin-top: 30px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+section {
+    padding: 85px 10%;
+}
+
+.section-label {
+    color: #b47b35;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 {
+    font-size: 34px;
+    margin: 10px 0 25px;
+}
+
+.intro {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.stat {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.stat h3 {
+    font-size: 32px;
+    color: #b47b35;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dark-section {
+    background: var(--dark);
+    color: white;
+}
+
+.dark-section .intro {
+    color: #c3ccd3;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    color: var(--dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e3e3e3;
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.timeline {
+    border-left: 2px solid var(--accent);
+    margin: 35px 0 0 10px;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline-item h3 {
+    margin-bottom: 6px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.role {
+    padding: 25px;
+    background: white;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+}
+
+.role h3 {
+    margin-bottom: 8px;
+}
+
+.role p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e3e3e3;
+}
+
+.reflection {
+    background: #efe7db;
+}
+
+.reflection p {
+    max-width: 850px;
+    color: #53616b;
+}
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    nav {
+        padding: 15px 5%;
+    }
+    nav a {
+        margin-left: 8px;
+        font-size: 11px;
+    }
+    section {
+        padding: 65px 7%;
+    }
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+    .gallery img {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY PORTFOLIO</div>
+    <div>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#activities">Activities</a>
+        <a href="#contribution">My Role</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="tag">Event Management · Education · Leadership</span>
+    <h1>English Camp<br>2026</h1>
+    <p>
+        An interactive three-day English learning programme
+        designed to develop students' communication skills,
+        confidence and teamwork through engaging activities.
+    </p>
+    <div class="date">7 – 9 DECEMBER 2026</div>
+</header>
+
+<section id="overview">
+    <span class="section-label">01 / Overview</span>
+    <h2>About the Event</h2>
+    <p class="intro">
+        The English Camp 2026 aimed to enhance students' English
+        proficiency through interactive and experiential learning.
+        Participants engaged in various station games, problem-solving
+        challenges, team-building activities and a group singing
+        performance. The programme concluded with a treasure hunt
+        and prize-giving ceremony.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>3</h3>
+            <p>Days of Activities</p>
+        </div>
+        <div class="stat">
+            <h3>40</h3>
+            <p>Student Participants</p>
+        </div>
+        <div class="stat">
+            <h3>7</h3>
+            <p>Student Teams</p>
+        </div>
+        <div class="stat">
+            <h3>6–12</h3>
+            <p>Target Age Range</p>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="activities">
+    <span class="section-label">02 / Programme Highlights</span>
+    <h2>Activities & Experiences</h2>
+    <p class="intro">
+        A variety of activities were designed to encourage
+        active participation, communication and collaboration.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <img src="images/station-games.jpg" alt="Station games">
+            <div class="card-content">
+                <h3>Interactive Station Games</h3>
+                <p>
+                    Students completed language quizzes, listening
+                    challenges, mystery-solving games and descriptive
+                    activities to collect clues.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/team-building.jpg" alt="Team activities">
+            <div class="card-content">
+                <h3>Team Building</h3>
+                <p>
+                    Team cheers, flag creation and group challenges
+                    encouraged cooperation, friendship and leadership
+                    among participants.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="images/singing.jpg" alt="Group singing">
+            <div class="card-content">
+                <h3>Group Singing Performance</h3>
+                <p>
+                    Students learned and performed different parts
+                    of "Count on Me" by Bruno Mars, with all teams
+                    joining together for the chorus.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-label">03 / Programme Structure</span>
+    <h2>Three-Day Journey</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Day 1 — Introduction & Discovery</h3>
+            <p>
+                Students were introduced to the programme, formed
+                teams, created team identities and explored the
+                mansion through interactive station games.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Day 2 — Challenges & Collaboration</h3>
+            <p>
+                Students continued solving challenges, collecting
+                clues, participating in energizers and preparing
+                for the final singing performance.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Day 3 — Final Performance & Treasure Hunt</h3>
+            <p>
+                Students performed their assigned song sections,
+                worked together to solve the final mystery and
+                uncovered the treasure password: TEAMWORK.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contribution">
+    <span class="section-label">04 / Personal Contribution</span>
+    <h2>My Roles & Responsibilities</h2>
+    <p class="intro">
+        Contributed to the planning, preparation and implementation
+        of the camp, with responsibilities covering activity design,
+        coordination and participant engagement.
+    </p>
+
+    <div class="role-grid">
+        <div class="role">
+            <h3>Activity Planning & Design</h3>
+            <p>
+                Developed interactive games, prepared instructions,
+                designed challenges and adjusted activity difficulty
+                to suit participants' learning abilities.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Programme Coordination</h3>
+            <p>
+                Assisted in organising the programme schedule,
+                coordinating activities and ensuring smooth
+                transitions between sessions.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Student Helper Management</h3>
+            <p>
+                Coordinated student helpers, delegated responsibilities
+                and guided them in facilitating activities and
+                supervising participants.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Event Execution</h3>
+            <p>
+                Supported the implementation of camp activities,
+                participant management, preparation of materials
+                and overall event operations.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="reflection">
+    <span class="section-label">05 / Reflection</span>
+    <h2>Learning & Development</h2>
+    <p>
+        Organising the camp provided valuable experience in event
+        planning, teamwork, leadership and problem-solving.
+        It also highlighted the importance of effective time
+        management, age-appropriate activities, clear delegation
+        and contingency planning. The experience strengthened
+        my ability to coordinate people and resources while
+        adapting to unexpected situations.
+    </p>
+</section>
+
+<section id="gallery">
+    <span class="section-label">06 / Memories</span>
+    <h2>Event Gallery</h2>
+    <p class="intro">
+        A collection of moments captured throughout the
+        three-day programme.
+    </p>
+
+    <div class="gallery">
+        <img src="images/opening.jpg" alt="Camp opening">
+        <img src="images/activities.jpg" alt="Camp activities">
+        <img src="images/performance.jpg" alt="Student performance">
+        <img src="images/group-photo.jpg" alt="Group photograph">
+    </div>
+</section>
+
+<footer>
+    <p>English Camp 2026 · Jubli Manor</p>
+    <p>MY PORTFOLIO © 2026</p>
+</footer>
+
+</body>
+</html>
