@@ -1,94 +1,423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SDYIC 2026 | Ting Meng Leon</title>
-  <meta name="description" content="My experience with the SDYIC 2026 National Mentoring Programme.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDYIC 2026 | Portfolio</title>
+
+<style>
+:root {
+    --dark: #172b3a;
+    --accent: #d69b55;
+    --light: #f7f5f0;
+    --white: #ffffff;
+    --muted: #687783;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo { font-weight: bold; font-size: 19px; }
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 22px;
+    font-size: 13px;
+}
+nav a:hover { color: var(--accent); }
+
+.hero {
+    min-height: 520px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    /* To use a photo, replace the line below with:
+       linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.4)), url("../images/your-photo.jpg") center/cover; */
+    background: linear-gradient(120deg, #0f1e2a 20%, #25506b 100%);
+}
+
+.hero .tag {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.hero p { max-width: 640px; color: #e1e5e8; font-size: 16px; }
+.hero .date { margin-top: 30px; font-size: 13px; letter-spacing: 1px; }
+
+section { padding: 85px 10%; }
+
+.section-label {
+    color: #b47b35;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 { font-size: 34px; margin: 10px 0 25px; }
+
+.intro { max-width: 850px; color: var(--muted); font-size: 16px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+.stat { background: white; padding: 25px; border-radius: 10px; }
+.stat h3 { font-size: 32px; color: #b47b35; }
+.stat p { color: var(--muted); font-size: 13px; }
+
+.dark-section { background: var(--dark); color: white; }
+.dark-section .intro { color: #c3ccd3; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+.card { background: white; color: var(--dark); border-radius: 10px; overflow: hidden; }
+.card img, .card .card-img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e3e3e3;
+}
+.card-content { padding: 23px; }
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 14px; color: var(--muted); }
+
+.timeline { border-left: 2px solid var(--accent); margin: 35px 0 0 10px; padding-left: 30px; }
+.timeline-item { margin-bottom: 35px; position: relative; }
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.timeline-item h3 { margin-bottom: 6px; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.role { padding: 25px; background: white; border-radius: 10px; border-left: 4px solid var(--accent); }
+.role h3 { margin-bottom: 8px; }
+.role p { font-size: 14px; color: var(--muted); }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.gallery img, .gallery .photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e3e3e3;
+}
+.photo {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    border: 2px dashed #c9c9c9;
+}
+
+.reflection { background: #efe7db; }
+.reflection p { max-width: 850px; color: #53616b; }
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    nav { padding: 15px 5%; }
+    nav a { margin-left: 8px; font-size: 11px; }
+    section { padding: 65px 7%; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards { grid-template-columns: 1fr; }
+    .role-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 500px) {
+    nav { flex-direction: column; gap: 10px; }
+    nav div:last-child { display: flex; flex-wrap: wrap; justify-content: center; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img, .gallery .photo { height: 220px; }
+}
+</style>
 </head>
+
 <body>
 
-  <header class="nav">
-    <a class="logo" href="../">Leon</a>
-    <nav>
-      <a href="../">Home</a>
-      <a href="#role">My role</a>
-      <a href="#gallery">Photos</a>
-    </nav>
-  </header>
+<nav>
+    <div class="logo">MY PORTFOLIO</div>
+    <div>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#activities">Programme</a>
+        <a href="#contribution">My Role</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+</nav>
 
-  <main id="top">
+<header class="hero">
+    <span class="tag">Mentoring · AI · STEM Innovation</span>
+    <h1>SDYIC<br>2026</h1>
+    <p>
+        The Sime Darby Young Innovators Challenge, a national programme
+        where secondary school students use AI to solve real problems
+        in their communities.
+    </p>
+    <div class="date">NATIONAL INNOVATION SUMMIT · 24 – 28 SEPTEMBER 2026</div>
+</header>
 
-    <section class="hero page-hero teal-hero">
-      <span class="shape s1"></span>
-      <span class="shape s2"></span>
-      <p class="wave">National Mentoring Programme</p>
-      <h1>SDYIC 2026</h1>
-      <p class="lead">Sime Darby Young Innovators Challenge: students across Malaysia using AI to help their communities.</p>
-      <a class="btn yellow" href="../">Back to my portfolio</a>
-    </section>
+<section id="overview">
+    <span class="section-label">01 / Overview</span>
+    <h2>About the Programme</h2>
+    <p class="intro">
+        SDYIC is the national STEM programme of Yayasan Sime Darby,
+        delivered with project partner Chumbaka and running since 2016.
+        The 2026 edition followed the theme "Help a Cause, Change the
+        World: Using AI for Social Good" and brought AI into the learning
+        journey of both students and teachers.
+    </p>
 
-    <section class="section">
-      <h2>What is SDYIC?</h2>
-      <div class="about-box">
-        <p>SDYIC is a national STEM programme run by Yayasan Sime Darby with project partner Chumbaka. Secondary school students and teachers learn to solve real community problems through innovation. The 2026 edition focused on artificial intelligence.</p>
-        <ul class="chips">
-          <li class="pink">Since 2016</li>
-          <li class="teal">AI for Social Good</li>
-          <li class="blue">Nationwide</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>SDYIC 2026 at a glance</h2>
-      <div class="facts">
-        <div class="fact f-yellow">
-          <h3>Theme</h3>
-          <p>Help a Cause, Change the World: Using AI for Social Good</p>
+    <div class="stats">
+        <div class="stat">
+            <h3>3,000</h3>
+            <p>Target Students</p>
         </div>
-        <div class="fact f-pink">
-          <h3>Who took part</h3>
-          <p>Goal of 3,000 students from 400 schools, including at least 100 rural schools.</p>
+        <div class="stat">
+            <h3>400</h3>
+            <p>Target Schools</p>
         </div>
-        <div class="fact f-teal">
-          <h3>Learning journey</h3>
-          <p>Online orientation, a start-up workshop and refresher sessions for ongoing support.</p>
+        <div class="stat">
+            <h3>100+</h3>
+            <p>Rural Schools (minimum)</p>
         </div>
-        <div class="fact f-blue">
-          <h3>National Innovation Summit</h3>
-          <p>A five-day hackathon, 24 to 28 September 2026, where top teams worked on real challenges from community partners.</p>
+        <div class="stat">
+            <h3>50%</h3>
+            <p>Female Participation (minimum goal)</p>
         </div>
-      </div>
-    </section>
+    </div>
+</section>
 
-    <section id="role" class="section">
-      <h2>My role</h2>
-      <div class="about-box white-box">
-        <p>Write here what you did in the programme. For example: which team or students you mentored, what you helped them with, and what you enjoyed most.</p>
-        <p>Then add one thing you learned from the experience.</p>
-      </div>
-    </section>
+<section class="dark-section" id="activities">
+    <span class="section-label">02 / Programme Highlights</span>
+    <h2>What Made It Special</h2>
+    <p class="intro">
+        The programme combined learning, mentoring and a real challenge
+        for students to work on.
+    </p>
 
-    <section id="gallery" class="section">
-      <h2>Photos</h2>
-      <div class="gallery">
-        <div class="placeholder-box">Add photo</div>
-        <div class="placeholder-box">Add photo</div>
-        <div class="placeholder-box">Add photo</div>
-      </div>
-      <p class="hint">To add a photo, upload it to your <code>images</code> folder, then replace a box with <code>&lt;img src="../images/your-photo.jpg" alt="Describe the photo"&gt;</code>.</p>
-    </section>
+    <div class="cards">
+        <div class="card">
+            <div class="card-img"></div>
+            <div class="card-content">
+                <h3>AI for Social Good</h3>
+                <p>
+                    Students learned how artificial intelligence can be
+                    used to help people and communities.
+                </p>
+            </div>
+        </div>
 
-  </main>
+        <div class="card">
+            <div class="card-img"></div>
+            <div class="card-content">
+                <h3>Real-World Challenges</h3>
+                <p>
+                    Top teams worked on challenge statements contributed
+                    by selected beneficiaries and partners of Yayasan
+                    Sime Darby.
+                </p>
+            </div>
+        </div>
 
-  <footer>
-    <p>&copy; 2026 Ting Meng Leon</p>
-  </footer>
+        <div class="card">
+            <div class="card-img"></div>
+            <div class="card-content">
+                <h3>Ongoing Support</h3>
+                <p>
+                    Refresher sessions kept students and teachers
+                    supported throughout the programme.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-label">03 / Programme Structure</span>
+    <h2>The Learning Journey</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Online Orientation</h3>
+            <p>
+                Students and teachers were introduced to the programme,
+                the theme and what to expect.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Start-up Workshop</h3>
+            <p>
+                Teams learned how to turn an idea into a solution
+                that could help a community.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Refresher Sessions</h3>
+            <p>
+                Extra sessions gave teams ongoing guidance while they
+                developed their projects.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>National Innovation Summit</h3>
+            <p>
+                A five-day, hackathon-style summit from 24 to 28
+                September 2026, where the top teams from across
+                Malaysia worked on real challenges.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contribution">
+    <span class="section-label">04 / Personal Contribution</span>
+    <h2>My Roles &amp; Responsibilities</h2>
+    <p class="intro">
+        I took part in SDYIC 2026 as a mentor, supporting student teams,
+        helping in workshops and running an activity booth at the contest.
+    </p>
+
+    <div class="role-grid">
+        <div class="role">
+            <h3>Team Mentoring</h3>
+            <p>
+                Mentored three student groups by giving advice, guiding
+                their direction and taking down extra notes for them
+                so they could focus on building their ideas.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Workshop Support</h3>
+            <p>
+                Assisted in workshops and helped students who ran into
+                problems in the GitHub, design and vibe coding classes.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Contest Booth</h3>
+            <p>
+                Ran a booth in the hall during the contest, using a small
+                activity to get visitors interested in the competition.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Team Results</h3>
+            <p>
+                Two of the three groups I mentored finished as
+                1st runner up.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="reflection">
+    <span class="section-label">05 / Reflection</span>
+    <h2>Learning &amp; Development</h2>
+    <p>
+        Mentoring three different teams taught me how to guide students
+        without doing the work for them: asking questions, pointing out a
+        direction and letting them make the final decisions. Helping with
+        GitHub, design and vibe coding problems showed me how important it
+        is to explain technical steps clearly and patiently. Running the
+        booth also gave me experience in talking to visitors and making an
+        activity simple and fun enough to attract interest. I was proud to
+        see two of my groups reach 1st runner up.
+    </p>
+</section>
+
+<section id="gallery">
+    <span class="section-label">06 / Memories</span>
+    <h2>Event Gallery</h2>
+    <p class="intro">
+        A collection of moments from the programme.
+    </p>
+
+    <!-- To add a photo, replace a <div class="photo"> line with:
+         <img src="../images/your-photo.jpg" alt="Describe the photo"> -->
+    <div class="gallery">
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+    </div>
+</section>
+
+<footer>
+    <p>SDYIC 2026 · Sime Darby Young Innovators Challenge</p>
+    <p>MY PORTFOLIO © 2026</p>
+</footer>
 
 </body>
 </html>
