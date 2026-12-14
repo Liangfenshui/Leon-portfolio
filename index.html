@@ -1,33 +1,84 @@
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ting Meng Leon | Portfolio</title>
+  <meta name="description" content="Portfolio of Ting Meng Leon: about me and projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Ting Meng Leon</h1>
-    <p>Student</p>
+ 
+  <header class="nav">
+    <a class="logo" href="#top">Leon</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
-
-  <section id="about">
-    <h2>About Me</h2>
-    <p>Hi I'm Leon, currently having a gap year while waiting for application to uni. Nice to meet you :)</p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project">
-      <h3>Project One</h3>
-      <p>English Treasure Mystery Camp 2026.</p>
-      <a href="https://liangfenshui.github.io/Leon-portfolio/Englishcamp/">View on GitHub</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
+ 
+  <main id="top">
+ 
+    <section class="hero">
+      <span class="shape s1"></span>
+      <span class="shape s2"></span>
+      <span class="shape s3"></span>
+      <p class="wave">Hello there 👋</p>
+      <h1>I'm Ting Meng Leon.</h1>
+      <p class="lead">Student on a gap year, waiting for uni and making things in the meantime.</p>
+      <div class="actions">
+        <a class="btn yellow" href="#projects">See my projects</a>
+        <a class="btn white" href="#contact">Say hi</a>
+      </div>
+    </section>
+ 
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <div class="about-box">
+        <p>Hi, I'm Leon! I'm taking a gap year while I wait for my university application. Nice to meet you :)</p>
+        <ul class="chips">
+          <li class="pink">Student</li>
+          <li class="teal">Gap year</li>
+          <li class="yellow">Camp organiser</li>
+          <li class="blue">Always learning</li>
+        </ul>
+      </div>
+    </section>
+ 
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <article class="project">
+        <img src="images/station-games.jpg" alt="Station games at the English Treasure Mystery Camp">
+        <div class="project-body">
+          <span class="tag">Camp 2026</span>
+          <h3>English Treasure Mystery Camp</h3>
+          <p>A treasure hunt style English camp with mystery clues and station games.</p>
+          <a class="btn dark" href="https://liangfenshui.github.io/Leon-portfolio/Englishcamp/">Open the camp page</a>
+        </div>
+      </article>
+    </section>
+ 
+    <section id="contact" class="section contact">
+      <h2>Let's talk</h2>
+      <p>Want to say hi? Send me an email.</p>
+      <a class="btn yellow" href="mailto:you@example.com">you@example.com</a>
+    </section>
+ 
+  </main>
+ 
+  <footer>
+    <p>&copy; 2026 Ting Meng Leon</p>
+  </footer>
+ 
+</body>
+</html>
+ 
     <p>Email: mengleonting@gmail.com</p>
   </section>
 </body>
