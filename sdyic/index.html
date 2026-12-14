@@ -119,6 +119,11 @@ h2 { font-size: 34px; margin: 10px 0 25px; }
     background: #e3e3e3;
 }
 .card-content { padding: 23px; }
+.card { border-top: 4px solid var(--accent); }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.card.wide { margin-top: 22px; }
+.sub-heading { font-size: 26px; margin: 60px 0 0; }
+.card .photo { height: 220px; border-radius: 0; border: 2px dashed #c9c9c9; }
 .card h3 { margin-bottom: 10px; }
 .card p { font-size: 14px; color: var(--muted); }
 
@@ -185,7 +190,7 @@ footer {
     nav a { margin-left: 8px; font-size: 11px; }
     section { padding: 65px 7%; }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .cards { grid-template-columns: 1fr; }
+    .cards, .cards.two { grid-template-columns: 1fr; }
     .role-grid { grid-template-columns: 1fr; }
 }
 
@@ -205,14 +210,14 @@ footer {
     <div>
         <a href="../index.html">Home</a>
         <a href="#overview">Overview</a>
-        <a href="#activities">Programme</a>
+        <a href="#activities">Journey</a>
         <a href="#contribution">My Role</a>
         <a href="#gallery">Gallery</a>
     </div>
 </nav>
 
 <header class="hero">
-    <span class="tag">Mentoring · AI · STEM Innovation</span>
+    <span class="tag">Mentoring · Competition · STEM Innovation</span>
     <h1>SDYIC<br>2026</h1>
     <p>
         The Sime Darby Young Innovators Challenge, a national programme
@@ -246,53 +251,66 @@ footer {
             <h3>100+</h3>
             <p>Rural Schools (minimum)</p>
         </div>
-        <div class="stat">
-            <h3>50%</h3>
-            <p>Female Participation (minimum goal)</p>
-        </div>
     </div>
 </section>
 
 <section class="dark-section" id="activities">
     <span class="section-label">02 / Programme Highlights</span>
-    <h2>What Made It Special</h2>
+    <h2>What Made My Journey Special</h2>
     <p class="intro">
-        The programme combined learning, mentoring and a real challenge
-        for students to work on.
+        These are the sessions and activities that made up my SDYIC 2026
+        experience, from learning together to supporting students on the ground.
     </p>
 
     <div class="cards">
         <div class="card">
-            <div class="card-img"></div>
+            <img src="sdyic/images/Yoda.jpg" alt="Describe the photo">
             <div class="card-content">
-                <h3>AI for Social Good</h3>
-                <p>
-                    Students learned how artificial intelligence can be
-                    used to help people and communities.
-                </p>
+                <h3>Yoda Session</h3>
+                <p>Students presented their finished projects to the IOs, professionals and judges, and received honest, critical feedback straight from them. It was a real taste of how experts see their work.</p>
             </div>
         </div>
-
         <div class="card">
-            <div class="card-img"></div>
+            <img src="sdyic/images/design.jpg" alt="Describe the photo">
             <div class="card-content">
-                <h3>Real-World Challenges</h3>
-                <p>
-                    Top teams worked on challenge statements contributed
-                    by selected beneficiaries and partners of Yayasan
-                    Sime Darby.
-                </p>
+                <h3>Design Thinking</h3>
+                <p>Students had limited time to plan their project: deciding what to do and how to do it. I gave suggestions and advice to help my groups focus and make decisions.</p>
             </div>
         </div>
-
         <div class="card">
-            <div class="card-img"></div>
+            <img src="sdyic/images/teamdynamics.jpg" alt="Describe the photo">
             <div class="card-content">
-                <h3>Ongoing Support</h3>
-                <p>
-                    Refresher sessions kept students and teachers
-                    supported throughout the programme.
-                </p>
+                <h3>Team Dynamics</h3>
+                <p>Everyone in the room played games together to get to know each other. It made the programme about making friends and communicating, not just competing.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card wide">
+        <div class="card-content">
+            <h3>Communicating with Students</h3>
+            <p>Regular conversations with my groups: listening to their ideas, giving feedback and taking notes so nothing was missed.</p>
+        </div>
+    </div>
+
+    <h3 class="sub-heading">Teams I Supported</h3>
+    <!-- To add a photo, replace <div class="card-img photo">Add team photo</div> with:
+         <img class="card-img" src="../images/team1.jpg" alt="Team 1"> -->
+    <div class="cards">
+        <div class="card">
+            <img src="sdyic/images/NHS.jpg" alt="Describe the photo">
+            <div class="card-content">
+                <h3>Team NHS</h3>
+                <p>1st Runner up.</p>
+                <p>Best Presenter Group</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="sdyic/images/Eliteforce.jpg" alt="Describe the photo">
+            <div class="card-content">
+                <h3>Team Elite Force 5.0</h3>
+                <p>1st Runner up.</p>
+                <p>Favourite Innovation Award</p>
             </div>
         </div>
     </div>
@@ -407,10 +425,10 @@ footer {
     <!-- To add a photo, replace a <div class="photo"> line with:
          <img src="../images/your-photo.jpg" alt="Describe the photo"> -->
     <div class="gallery">
-        <div class="photo">Add photo</div>
-        <div class="photo">Add photo</div>
-        <div class="photo">Add photo</div>
-        <div class="photo">Add photo</div>
+        <img src="sdyic/images/photo1.jpg" alt="Describe the photo">
+        <img src="sdyic/images/photo2.jpg" alt="Describe the photo">
+        <img src="sdyic/images/photo3.jpg" alt="Describe the photo">
+        <img src="sdyic/images/photo4.jpg" alt="Describe the photo">
     </div>
 </section>
 
