@@ -253,3 +253,5 @@ footer p { margin: 0; }
 .gallery img { border-style: solid; }
 .hint { margin-top: 18px; font-size: 0.95rem; }
 code { background: #fff; padding: 2px 6px; border-radius: 6px; border: 1.5px solid var(--ink); font-size: 0.85rem; }
+
+.art-green { background: var(--teal); }
