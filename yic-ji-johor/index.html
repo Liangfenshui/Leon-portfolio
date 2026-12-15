@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YIC &amp; Junior Innovate, Johor | Portfolio</title>
+
+<style>
+:root {
+    --dark: #172b3a;
+    --accent: #d69b55;
+    --light: #f7f5f0;
+    --white: #ffffff;
+    --muted: #687783;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo { font-weight: bold; font-size: 19px; }
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 22px;
+    font-size: 13px;
+}
+nav a:hover { color: var(--accent); }
+
+.hero {
+    min-height: 520px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    /* To use a photo, replace the line below with:
+       linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.4)), url("../images/your-photo.jpg") center/cover; */
+    background: linear-gradient(120deg, #0f1e2a 20%, #25506b 100%);
+}
+
+.hero .tag {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.hero p { max-width: 640px; color: #e1e5e8; font-size: 16px; }
+.hero .date { margin-top: 30px; font-size: 13px; letter-spacing: 1px; }
+
+section { padding: 85px 10%; }
+
+.section-label {
+    color: #b47b35;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 { font-size: 34px; margin: 10px 0 25px; }
+
+.intro { max-width: 850px; color: var(--muted); font-size: 16px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+.stat { background: white; padding: 25px; border-radius: 10px; }
+.stat h3 { font-size: 32px; color: #b47b35; }
+.stat p { color: var(--muted); font-size: 13px; }
+
+.dark-section { background: var(--dark); color: white; }
+.dark-section .intro { color: #c3ccd3; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+.card { background: white; color: var(--dark); border-radius: 10px; overflow: hidden; }
+.card img, .card .card-img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e3e3e3;
+}
+.card-content { padding: 23px; }
+.card { border-top: 4px solid var(--accent); }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.card.wide { margin-top: 22px; }
+.sub-heading { font-size: 26px; margin: 60px 0 0; }
+.card .photo { height: 220px; border-radius: 0; border: 2px dashed #c9c9c9; }
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 14px; color: var(--muted); }
+
+.timeline { border-left: 2px solid var(--accent); margin: 35px 0 0 10px; padding-left: 30px; }
+.timeline-item { margin-bottom: 35px; position: relative; }
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.timeline-item h3 { margin-bottom: 6px; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.role { padding: 25px; background: white; border-radius: 10px; border-left: 4px solid var(--accent); }
+.role h3 { margin-bottom: 8px; }
+.role p { font-size: 14px; color: var(--muted); }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.gallery img, .gallery .photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e3e3e3;
+}
+.photo {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    border: 2px dashed #c9c9c9;
+}
+
+.reflection { background: #efe7db; }
+.reflection p { max-width: 850px; color: #53616b; }
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    nav { padding: 15px 5%; }
+    nav a { margin-left: 8px; font-size: 11px; }
+    section { padding: 65px 7%; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards, .cards.two { grid-template-columns: 1fr; }
+    .role-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 500px) {
+    nav { flex-direction: column; gap: 10px; }
+    nav div:last-child { display: flex; flex-wrap: wrap; justify-content: center; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img, .gallery .photo { height: 220px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY PORTFOLIO</div>
+    <div>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#competitions">Competitions</a>
+        <a href="#contribution">My Role</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="tag">Event Helper · State Level · Johor</span>
+    <h1>YIC &amp; Junior<br>Innovate</h1>
+    <p>
+        The Johor state-level Maker Fairs of the Young Innovators Challenge
+        and Junior Innovate at University of Southampton Malaysia, where I
+        helped as an event helper, emcee and photographer.
+    </p>
+    <div class="date">YIC · 25 JULY 2026 &nbsp;|&nbsp; JI · 12 SEPTEMBER 2026 &nbsp;·&nbsp; UNIVERSITY OF SOUTHAMPTON MALAYSIA</div>
+</header>
+
+<section id="overview">
+    <span class="section-label">01 / Overview</span>
+    <h2>About the Event</h2>
+    <p class="intro">
+        The Young Innovators Challenge (YIC) and Junior Innovate (JI) are
+        annual innovation competitions run by Chumbaka. Each state holds a
+        Maker Fair where shortlisted teams showcase their projects, earn state
+        awards, and the best teams move on to the national level. The Johor
+        events were held at University of Southampton Malaysia (YIC on 25 July 2026 and JI on 12 September 2026), where I
+        helped with set-up, the floor plan and the slides, hosted YIC as the
+        emcee, and photographed and mentored teams at JI.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>17 &amp; below</h3>
+            <p>YIC age range (secondary school)</p>
+        </div>
+        <div class="stat">
+            <h3>3</h3>
+            <p>Students per YIC team</p>
+        </div>
+        <div class="stat">
+            <h3>9+</h3>
+            <p>JI age range (primary school)</p>
+        </div>
+        <div class="stat">
+            <h3>2</h3>
+            <p>Students per JI team</p>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="competitions">
+    <span class="section-label">02 / The Competitions</span>
+    <h2>Two Competitions, One Maker Fair</h2>
+
+    <div class="cards two">
+        <div class="card">
+            <div class="card-content">
+                <h3>Young Innovators Challenge (YIC)</h3>
+                <p>
+                    For secondary school students in Malaysia. Teams of three
+                    develop AI solutions for social good, inspired by real
+                    problems in their own communities.
+                </p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <h3>Junior Innovate (JI)</h3>
+                <p>
+                    For primary school students aged 9 and above. Teams of two
+                    create a game that helps build a better world, building
+                    digital creator skills for the future.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <span class="section-label">03 / Programme Structure</span>
+    <h2>How the State Level Works</h2>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <h3>Register &amp; Prepare</h3>
+            <p>
+                Teams register, learn through online resources and
+                prepare their projects.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Submit &amp; Get Shortlisted</h3>
+            <p>
+                Teams send in their project submission. Qualified teams
+                are invited to the state Maker Fair.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>State Maker Fair</h3>
+            <p>
+                Teams showcase their prototypes. The YIC state level is
+                held in an exhibition format that is open to the public.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <h3>Awards &amp; National Level</h3>
+            <p>
+                Teams receive state awards and certificates, and the top
+                teams move on to the national level. At Junior Innovate
+                Johor, the top three Gold Award teams went on to the
+                national level in Kota Kinabalu, 6 to 8 November 2026.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contribution" class="dark-section">
+    <span class="section-label">04 / Personal Contribution</span>
+    <h2>My Role as Event Helper</h2>
+    <p class="intro">
+        I helped behind the scenes and on stage at both events, and worked
+        directly with teams at Junior Innovate.
+    </p>
+
+    <div class="role-grid">
+        <div class="role">
+            <h3>Set-up &amp; Floor Plan</h3>
+            <p>
+                Helped set up the venue for both events and worked on the
+                floor plan so teams and visitors had a clear layout.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Slide Editor</h3>
+            <p>
+                Edited the presentation slides used during both events.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>YIC Emcee</h3>
+            <p>
+                Became the emcee of the Young Innovators Challenge, guiding
+                the programme and speaking to the audience.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>JI Photographer</h3>
+            <p>
+                Photographed Junior Innovate, capturing the teams and the
+                moments of the day.
+            </p>
+        </div>
+
+        <div class="role" style="grid-column: 1 / -1;">
+            <h3>JI Team Mentoring</h3>
+            <p>
+                Mentored a few Junior Innovate teams. Two of the teams won
+                Silver awards.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="reflection">
+    <span class="section-label">05 / Reflection</span>
+    <h2>Learning &amp; Development</h2>
+    <p>
+        Helping at both events taught me how much work goes on behind the
+        scenes, from planning the floor plan to editing slides. Being the
+        emcee helped me speak with more confidence in front of an audience,
+        while photographing JI taught me to notice the small moments. Mentoring
+        JI teams and seeing two of them win Silver awards was the proudest part.
+    </p>
+</section>
+
+<section id="gallery">
+    <span class="section-label">06 / Memories</span>
+    <h2>Event Gallery</h2>
+    <p class="intro">A collection of moments from the event.</p>
+
+    <!-- To add a photo, replace a <div class="photo"> line with:
+         <img src="../images/your-photo.jpg" alt="Describe the photo"> -->
+    <div class="gallery">
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+        <div class="photo">Add photo</div>
+    </div>
+</section>
+
+<footer>
+    <p>Young Innovators Challenge &amp; Junior Innovate · Johor State Level</p>
+    <p>MY PORTFOLIO © 2026</p>
+</footer>
+
+</body>
+</html>
