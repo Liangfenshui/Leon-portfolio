@@ -56,7 +56,7 @@ nav a:hover { color: var(--accent); }
     color: white;
     /* To use a photo, replace the line below with:
        linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.4)), url("../images/your-photo.jpg") center/cover; */
-    background: linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.45)), url("../images/thailand-cover.jpg") center/cover, #25506b;
+    background: linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.45)), url("images/thai1.jpg") center/cover;
 }
 
 .hero .tag {
@@ -260,6 +260,24 @@ footer {
 @media(max-width: 800px) {
     .proposal { grid-template-columns: 1fr; padding: 22px; }
 }
+.proposal .mini-label.first { margin-top: 0; }
+.learn { list-style: none; }
+.learn li {
+    position: relative;
+    padding: 9px 0 9px 26px;
+    border-bottom: 1px solid #ece8e0;
+    font-size: 14px;
+}
+.learn li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+}
 </style>
 </head>
 
@@ -326,21 +344,21 @@ footer {
          <img class="card-img" src="../images/your-photo.jpg" alt="Describe the photo"> -->
     <div class="cards">
         <div class="card">
-            <div class="card-img photo">Add photo</div>
+            <img class="card-img" src="images/outing.jpg" alt="Describe the photo">
             <div class="card-content">
                 <h3>Cultural Outings</h3>
                 <p>Students explored Malaysian culture at the Malay cultural village, a pottery workshop, the street art of Kluang and a coffee factory.</p>
             </div>
         </div>
         <div class="card">
-            <div class="card-img photo">Add photo</div>
+            <img class="card-img" src="images/ict.jpg" alt="Describe the photo">
             <div class="card-content">
                 <h3>Chumbaka ICT Classes</h3>
                 <p>Students learned how to connect to the Internet of Things (IoT) using Arduino in classes at Chumbaka.</p>
             </div>
         </div>
         <div class="card">
-            <div class="card-img photo">Add photo</div>
+            <img class="card-img" src="images/activities.jpg" alt="Describe the photo">
             <div class="card-content">
                 <h3>Camp Activities</h3>
                 <p>Movie night, baking classes and STEM challenges kept the week fun and gave everyone time to make friends.</p>
@@ -397,10 +415,8 @@ footer {
             <a href="https://docs.google.com/document/d/1ApVb5rMecoPLWSJwPS1mJABrypYHcRCUZ74lcAHc0Fk/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
         </div>
         <div>
-            <p class="mini-label">How it works</p>
-            <ol class="steps"><li><span>Introduction</span><b>10 min</b></li><li><span>Planning and sketching</span><b>10 min</b></li><li><span>Construction</span><b>25 min</b></li><li><span>Final weight test</span><b>10 min</b></li><li><span>Reflection</span><b>5 min</b></li></ol>
-            <p class="mini-label">Scoring (100 points)</p>
-            <p class="extra">Weight supported 50 · Material efficiency 20 · Design explanation 20 · Creativity 10</p>
+            <p class="mini-label first">What students learn</p>
+            <ul class="learn"><li>How engineers think about strength, stability and load distribution</li><li>How to design and build a structure from limited materials</li><li>How to test a design, find its weak points and improve it</li><li>How to solve problems with maths and creative thinking</li><li>How to work together as a team</li></ul>
         </div>
     </div>
 
@@ -415,10 +431,8 @@ footer {
             <a href="https://docs.google.com/document/d/1xibfgUlXtMnscVjzSAfW_V9PMIG9bw_P_HAT1yuAzAU/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
         </div>
         <div>
-            <p class="mini-label">How it works</p>
-            <ol class="steps"><li><span>Introduction</span><b>10 min</b></li><li><span>Planning and sketching</span><b>10 min</b></li><li><span>Construction</span><b>25 min</b></li><li><span>Final drop test</span><b>10 min</b></li><li><span>Reflection</span><b>5 min</b></li></ol>
-            <p class="mini-label">Scoring (100 points)</p>
-            <p class="extra">Egg survives 50 · Efficient use of materials 20 · Design explanation 20 · Creativity 10</p>
+            <p class="mini-label first">What students learn</p>
+            <ul class="learn"><li>Basic physics: gravity, impact force and energy absorption</li><li>How to design and build with limited materials</li><li>The engineering design process: plan, build, test, improve</li><li>Problem solving and critical thinking</li><li>Teamwork, and learning from the results</li></ul>
         </div>
     </div>
 
@@ -433,10 +447,8 @@ footer {
             <a href="https://docs.google.com/document/d/1Hk2OGOoXJbZ9veKDbIMsTiJpa9EhaFTM_aFKTNr22LA/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
         </div>
         <div>
-            <p class="mini-label">How it works</p>
-            <ol class="steps"><li><span>Introduction and safety</span><b>10 min</b></li><li><span>Measuring ingredients</span><b>15 min</b></li><li><span>Making the dough</span><b>25 min</b></li><li><span>Shaping cookies</span><b>10 min</b></li><li><span>Baking</span><b>12 min per batch</b></li><li><span>Cooling and cleaning</span><b>15 to 20 min</b></li><li><span>Tasting and reflection</span><b>10 min</b></li></ol>
-            <p class="mini-label">What students learn</p>
-            <p class="extra">Accurate measuring, reading recipe steps in order, how ingredients and temperature affect the result, and working safely in a kitchen.</p>
+            <p class="mini-label first">What students learn</p>
+            <ul class="learn"><li>How to follow a recipe and the stages of baking</li><li>How to measure ingredients accurately in grams and teaspoons</li><li>What butter, sugar, flour, eggs and baking soda do in a recipe</li><li>How temperature and baking time change the result</li><li>Teamwork, communication and kitchen safety</li></ul>
         </div>
     </div>
 </section>
@@ -459,23 +471,16 @@ footer {
     <h2>Camp Gallery</h2>
     <p class="intro">A collection of moments from the camp.</p>
 
-    <!-- To add a photo, replace a <div class="photo"> line with:
-         <img src="../images/your-photo.jpg" alt="Describe the photo"> -->
     <div class="gallery">
-        <img src="images/thai1.jpg" alt="Describe the photo">
-        <img src="images/thai2.jpg" alt="Describe the photo">
-        <img src="images/thai3.jpg" alt="Describe the photo">
-        <img src="images/thai4.jpg" alt="Describe the photo">
+        <img src="../images/thai1.jpg" alt="Thailand summer camp photo 1">
+        <img src="../images/thai2.jpg" alt="Thailand summer camp photo 2">
+        <img src="../images/thai3.jpg" alt="Thailand summer camp photo 3">
+        <img src="../images/thai4.jpg" alt="Thailand summer camp photo 4">
     </div>
 </section>
 
 <footer>
     <p>Thailand Summer Camp · 19 – 25 October 2026</p>
-    <p>MY PORTFOLIO © 2026</p>
-</footer>
-
-</body>
-</html>
     <p>MY PORTFOLIO © 2026</p>
 </footer>
 
