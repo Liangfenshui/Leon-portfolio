@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thailand Summer Camp | Portfolio</title>
+
+<style>
+:root {
+    --dark: #172b3a;
+    --accent: #d69b55;
+    --light: #f7f5f0;
+    --white: #ffffff;
+    --muted: #687783;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo { font-weight: bold; font-size: 19px; }
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 22px;
+    font-size: 13px;
+}
+nav a:hover { color: var(--accent); }
+
+.hero {
+    min-height: 520px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    /* To use a photo, replace the line below with:
+       linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.4)), url("../images/your-photo.jpg") center/cover; */
+    background: linear-gradient(90deg, rgba(15,30,42,.9), rgba(15,30,42,.45)), url("../images/thailand-cover.jpg") center/cover, #25506b;
+}
+
+.hero .tag {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.1;
+    max-width: 750px;
+    margin-bottom: 20px;
+}
+
+.hero p { max-width: 640px; color: #e1e5e8; font-size: 16px; }
+.hero .date { margin-top: 30px; font-size: 13px; letter-spacing: 1px; }
+
+section { padding: 85px 10%; }
+
+.section-label {
+    color: #b47b35;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h2 { font-size: 34px; margin: 10px 0 25px; }
+
+.intro { max-width: 850px; color: var(--muted); font-size: 16px; }
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+.stat { background: white; padding: 25px; border-radius: 10px; }
+.stat h3 { font-size: 32px; color: #b47b35; }
+.stat p { color: var(--muted); font-size: 13px; }
+
+.dark-section { background: var(--dark); color: white; }
+.dark-section .intro { color: #c3ccd3; }
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+.card { background: white; color: var(--dark); border-radius: 10px; overflow: hidden; }
+.card img, .card .card-img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #e3e3e3;
+}
+.card-content { padding: 23px; }
+.card { border-top: 4px solid var(--accent); }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.card.wide { margin-top: 22px; }
+.sub-heading { font-size: 26px; margin: 60px 0 0; }
+.card .photo { height: 220px; border-radius: 0; border: 2px dashed #c9c9c9; }
+.card h3 { margin-bottom: 10px; }
+.card p { font-size: 14px; color: var(--muted); }
+
+.timeline { border-left: 2px solid var(--accent); margin: 35px 0 0 10px; padding-left: 30px; }
+.timeline-item { margin-bottom: 35px; position: relative; }
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -37px;
+    top: 7px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.timeline-item h3 { margin-bottom: 6px; }
+.timeline-item p { color: var(--muted); font-size: 14px; }
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.role { padding: 25px; background: white; border-radius: 10px; border-left: 4px solid var(--accent); }
+.role img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    background: #e3e3e3;
+}
+.role h3 { margin-bottom: 8px; }
+.role a { color: #b47b35; font-weight: bold; text-decoration: none; display: inline-block; margin-top: 10px; }
+.role a:hover { text-decoration: underline; }
+.role p { font-size: 14px; color: var(--muted); }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 35px;
+}
+.gallery img, .gallery .photo {
+    display: block;
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e3e3e3;
+}
+.photo {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 14px;
+    border: 2px dashed #c9c9c9;
+}
+
+.reflection { background: #efe7db; }
+.reflection p { max-width: 850px; color: #53616b; }
+
+footer {
+    padding: 35px 10%;
+    text-align: center;
+    background: var(--dark);
+    color: white;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    nav { padding: 15px 5%; }
+    nav a { margin-left: 8px; font-size: 11px; }
+    section { padding: 65px 7%; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .cards, .cards.two { grid-template-columns: 1fr; }
+    .role-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 500px) {
+    nav { flex-direction: column; gap: 10px; }
+    nav div:last-child { display: flex; flex-wrap: wrap; justify-content: center; }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img, .gallery .photo { height: 220px; }
+}
+
+.proposal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    background: white;
+    color: var(--dark);
+    border-radius: 10px;
+    border-top: 4px solid var(--accent);
+    padding: 30px;
+    margin-top: 24px;
+}
+.proposal h3 { font-size: 24px; }
+.proposal .subtitle { color: #b47b35; font-weight: bold; margin-bottom: 12px; }
+.proposal p { font-size: 14px; color: var(--muted); }
+.proposal .mini-label {
+    margin: 20px 0 8px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: var(--dark);
+}
+.chips-dark { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chips-dark li {
+    padding: 4px 12px;
+    background: var(--dark);
+    color: white;
+    border-radius: 999px;
+    font-size: 12px;
+}
+.chips-dark.light { margin-top: 0; }
+.chips-dark.light li { background: #efe7db; color: var(--dark); }
+.proposal a { display: inline-block; margin-top: 20px; color: #b47b35; font-weight: bold; font-size: 14px; text-decoration: none; }
+.proposal a:hover { text-decoration: underline; }
+.steps { list-style: none; }
+.steps li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #ece8e0;
+    font-size: 14px;
+}
+.steps li b { color: #b47b35; white-space: nowrap; }
+.proposal .extra { font-size: 14px; color: var(--dark); }
+@media(max-width: 800px) {
+    .proposal { grid-template-columns: 1fr; padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">MY PORTFOLIO</div>
+    <div>
+        <a href="../index.html">Home</a>
+        <a href="#overview">Overview</a>
+        <a href="#highlights">Highlights</a>
+        <a href="#contribution">My Role</a>
+        <a href="#activities">Activities</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+</nav>
+
+<header class="hero">
+    <span class="tag">Summer Camp · Culture · STEM</span>
+    <h1>Thailand<br>Summer Camp</h1>
+    <p>
+        A week in Malaysia where students explored local culture, learned to
+        connect IoT with Arduino, and joined STEM challenges, baking and
+        movie night.
+    </p>
+    <div class="date">19 – 25 OCTOBER 2026 · MALAYSIA</div>
+</header>
+
+<section id="overview">
+    <span class="section-label">01 / Overview</span>
+    <h2>About the Camp</h2>
+    <p class="intro">
+        Students from Thailand came to Malaysia to experience our culture and
+        learn new skills. Through outings, classes at Chumbaka and a mix of fun
+        activities, they discovered Malaysian traditions, explored technology
+        and made new friends.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>7</h3>
+            <p>Days of Activities</p>
+        </div>
+        <div class="stat">
+            <h3>4</h3>
+            <p>Cultural Outings</p>
+        </div>
+        <div class="stat">
+            <h3>3</h3>
+            <p>Activity Proposals I Planned</p>
+        </div>
+        <div class="stat">
+            <h3>Y4–Y10</h3>
+            <p>Student Range in My Activities</p>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="highlights">
+    <span class="section-label">02 / Highlights</span>
+    <h2>The Week in Malaysia</h2>
+
+    <!-- To add a photo, replace <div class="card-img photo">Add photo</div> with:
+         <img class="card-img" src="../images/your-photo.jpg" alt="Describe the photo"> -->
+    <div class="cards">
+        <div class="card">
+            <div class="card-img photo">Add photo</div>
+            <div class="card-content">
+                <h3>Cultural Outings</h3>
+                <p>Students explored Malaysian culture at the Malay cultural village, a pottery workshop, the street art of Kluang and a coffee factory.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img photo">Add photo</div>
+            <div class="card-content">
+                <h3>Chumbaka ICT Classes</h3>
+                <p>Students learned how to connect to the Internet of Things (IoT) using Arduino in classes at Chumbaka.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-img photo">Add photo</div>
+            <div class="card-content">
+                <h3>Camp Activities</h3>
+                <p>Movie night, baking classes and STEM challenges kept the week fun and gave everyone time to make friends.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contribution">
+    <span class="section-label">03 / Personal Contribution</span>
+    <h2>My Roles &amp; Responsibilities</h2>
+    <p class="intro">
+        I planned three of the camp's activities and wrote a proposal for each.
+        I also assisted in the Chumbaka classes and on the outings.
+    </p>
+
+    <div class="role-grid">
+        <div class="role">
+            <h3>Activity Planning</h3>
+            <p>
+                Planned and wrote proposals for three camp activities: two
+                STEM challenges and a baking class. You can see each one in
+                detail below.
+            </p>
+        </div>
+
+        <div class="role">
+            <h3>Classes &amp; Outings Support</h3>
+            <p>
+                Assisted in the Chumbaka ICT classes and joined the outings to
+                the cultural village, pottery workshop, Kluang street art and
+                coffee factory.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="dark-section" id="activities">
+    <span class="section-label">04 / Activities I Planned</span>
+    <h2>Three Activity Proposals</h2>
+    <p class="intro">
+        I planned these activities for the camp and wrote a proposal for each,
+        covering the goals, materials, timing, scoring and safety.
+    </p>
+
+    <div class="proposal">
+        <div>
+            <h3>Bridge Building Challenge</h3>
+            <p class="subtitle">Build the Strongest Bridge</p>
+            <p>Teams design and build a bridge from limited materials, then test how much weight it can hold across a gap.</p>
+            <ul class="chips-dark"><li>15 students</li><li>Year 4 to 10</li><li>About 1 hour</li><li>3 teams of 5</li></ul>
+            <p class="mini-label">Concepts &amp; skills</p>
+            <ul class="chips-dark light"><li>Compression</li><li>Tension</li><li>Load distribution</li><li>Stability</li><li>Teamwork</li></ul>
+            <a href="https://docs.google.com/document/d/1ApVb5rMecoPLWSJwPS1mJABrypYHcRCUZ74lcAHc0Fk/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
+        </div>
+        <div>
+            <p class="mini-label">How it works</p>
+            <ol class="steps"><li><span>Introduction</span><b>10 min</b></li><li><span>Planning and sketching</span><b>10 min</b></li><li><span>Construction</span><b>25 min</b></li><li><span>Final weight test</span><b>10 min</b></li><li><span>Reflection</span><b>5 min</b></li></ol>
+            <p class="mini-label">Scoring (100 points)</p>
+            <p class="extra">Weight supported 50 · Material efficiency 20 · Design explanation 20 · Creativity 10</p>
+        </div>
+    </div>
+
+    <div class="proposal">
+        <div>
+            <h3>Egg Drop Challenge</h3>
+            <p class="subtitle">Protect the Egg</p>
+            <p>Teams design a protective structure from limited materials to stop a raw egg from breaking when dropped from a fixed height.</p>
+            <ul class="chips-dark"><li>15 students</li><li>Year 4 to 10</li><li>About 1 hour</li><li>3 teams of 5</li></ul>
+            <p class="mini-label">Concepts &amp; skills</p>
+            <ul class="chips-dark light"><li>Gravity</li><li>Impact force</li><li>Energy absorption</li><li>Problem solving</li><li>Teamwork</li></ul>
+            <a href="https://docs.google.com/document/d/1xibfgUlXtMnscVjzSAfW_V9PMIG9bw_P_HAT1yuAzAU/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
+        </div>
+        <div>
+            <p class="mini-label">How it works</p>
+            <ol class="steps"><li><span>Introduction</span><b>10 min</b></li><li><span>Planning and sketching</span><b>10 min</b></li><li><span>Construction</span><b>25 min</b></li><li><span>Final drop test</span><b>10 min</b></li><li><span>Reflection</span><b>5 min</b></li></ol>
+            <p class="mini-label">Scoring (100 points)</p>
+            <p class="extra">Egg survives 50 · Efficient use of materials 20 · Design explanation 20 · Creativity 10</p>
+        </div>
+    </div>
+
+    <div class="proposal">
+        <div>
+            <h3>Chocolate Chip Cookie Baking</h3>
+            <p class="subtitle">Learn to bake from scratch</p>
+            <p>Students follow a recipe, brown the butter, mix the dough, shape the cookies and watch how heat changes them in the oven.</p>
+            <ul class="chips-dark"><li>Hands-on</li><li>About 1.5 to 2 hours</li><li>Teamwork</li></ul>
+            <p class="mini-label">Concepts &amp; skills</p>
+            <ul class="chips-dark light"><li>Measuring</li><li>Following instructions</li><li>Observation</li><li>Kitchen safety</li><li>Teamwork</li></ul>
+            <a href="https://docs.google.com/document/d/1Hk2OGOoXJbZ9veKDbIMsTiJpa9EhaFTM_aFKTNr22LA/edit?usp=sharing" target="_blank" rel="noopener">Read the full proposal →</a>
+        </div>
+        <div>
+            <p class="mini-label">How it works</p>
+            <ol class="steps"><li><span>Introduction and safety</span><b>10 min</b></li><li><span>Measuring ingredients</span><b>15 min</b></li><li><span>Making the dough</span><b>25 min</b></li><li><span>Shaping cookies</span><b>10 min</b></li><li><span>Baking</span><b>12 min per batch</b></li><li><span>Cooling and cleaning</span><b>15 to 20 min</b></li><li><span>Tasting and reflection</span><b>10 min</b></li></ol>
+            <p class="mini-label">What students learn</p>
+            <p class="extra">Accurate measuring, reading recipe steps in order, how ingredients and temperature affect the result, and working safely in a kitchen.</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="reflection">
+    <span class="section-label">05 / Reflection</span>
+    <h2>Learning &amp; Development</h2>
+    <p>
+        Planning activities for students from Year 4 to Year 10 taught me to
+        make challenges that suit different ages and abilities, and to prepare
+        clear steps and materials in advance. Helping in classes and on
+        outings showed me how much teamwork it takes to look after a group, and
+        it was rewarding to share Malaysian culture with visiting students.
+    </p>
+</section>
+
+<section id="gallery">
+    <span class="section-label">06 / Memories</span>
+    <h2>Camp Gallery</h2>
+    <p class="intro">A collection of moments from the camp.</p>
+
+    <!-- To add a photo, replace a <div class="photo"> line with:
+         <img src="../images/your-photo.jpg" alt="Describe the photo"> -->
+    <div class="gallery">
+        <img src="images/thai1.jpg" alt="Describe the photo">
+        <img src="images/thai2.jpg" alt="Describe the photo">
+        <img src="images/thai3.jpg" alt="Describe the photo">
+        <img src="images/thai4.jpg" alt="Describe the photo">
+    </div>
+</section>
+
+<footer>
+    <p>Thailand Summer Camp · 19 – 25 October 2026</p>
+    <p>MY PORTFOLIO © 2026</p>
+</footer>
+
+</body>
+</html>
+    <p>MY PORTFOLIO © 2026</p>
+</footer>
+
+</body>
+</html>
